@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: marine_monitoring_db
+    environment:
+      POSTGRES_DB: marine_monitoring
+      POSTGRES_USER: marine_user
+      POSTGRES_PASSWORD: marine_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

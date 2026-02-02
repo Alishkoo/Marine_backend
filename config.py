@@ -17,6 +17,20 @@ class Settings(BaseSettings):
     static_dir: str = "static"
     monitoring_shots_dir: str = "static/monitoring_shots"
 
+    db_user: str
+    db_password: str
+    db_host: str
+    db_port: str
+    db_name: str
+
+    secret_key: str
+    algorithm: str
+    access_token_expire_minutes: int
+
+    @property
+    def database_url(self) -> str:
+        return f"postgresql://{self.db_user}:{self.db_password}@{self.db_host}:{self.db_port}/{self.db_name}"
+
     @property
     def arima_order(self) -> List[int]:
         return [int(x.strip()) for x in self.arima_order_str.split(',')]
