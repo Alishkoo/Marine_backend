@@ -3,8 +3,11 @@ from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
+from fastapi import HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from config import settings
 from models.user import User
+from database import get_db
 
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
@@ -41,4 +44,15 @@ def get_current_user(token: str, db: Session) -> Optional[User]:
     except JWTError:
         return None
     user = db.query(User).filter(User.username == username).first()
+    return user
+
+security = HTTPBearer()
+
+def get_current_active_user(credentials: HTTPAuthorizationCredentials = Depends(security), db: Session = Depends(get_db)):
+    token = credentials.credentials
+    user = get_current_user(token, db)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid authentication credentials")
+    if not user.is_active:
+        raise HTTPException(status_code=400, detail="Inactive user")
     return user
