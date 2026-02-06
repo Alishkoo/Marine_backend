@@ -52,17 +52,8 @@ Thumbs.db
 *.log
 logs/
 
-data/*.csv
-plots/
-static/monitoring_shots/
-models/
+
 
 gee-service-key.json
-*.key
-*.pem
-secrets.json
 
-*.tmp
-*.temp
-.cache/
-.pytest_cache/
+
